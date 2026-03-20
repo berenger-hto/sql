@@ -1,0 +1,95 @@
+1- Création de la base de données "gestion_ecole"
+CREATE DATABASE gestion_ecole;
+
+2- Création de la table FILIERE
+CREATE TABLE FILIERE (
+	CodFil VARCHAR(10) PRIMARY KEY NOT NULL, 
+	LibFil VARCHAR(100)
+);
+
+3- Création de la table MATIERE
+CREATE TABLE MATIERE (
+	CodMat VARCHAR(10) PRIMARY KEY NOT NULL, 
+	LibMat VARCHAR(100)
+); 
+
+4- Création de la table SPORT
+CREATE TABLE SPORT (
+	CodSp VARCHAR(10) PRIMARY KEY NOT NULL, 
+	LibSp VARCHAR(100)
+); 
+
+5- Création de la table ELEVE
+CREATE TABLE ELEVE (
+	Nmat VARCHAR(20) PRIMARY KEY NOT NULL, NomEle VARCHAR(50), 
+	PreEle VARCHAR(100), 
+	Sexe VARCHAR(1), 
+	Age INT, 
+	Datins DATE, 
+	CodFil VARCHAR(10) NOT NULL, 
+	CodSp VARCHAR(10) NOT NULL, 
+	FOREIGN KEY (CodFil) REFERENCES FILIERE(CodFil), 
+	FOREIGN KEY (CodSp) REFERENCES SPORT(CodSp)
+);
+
+6- Création de la table DISPENSER
+CREATE TABLE DISPENSER (
+	CodFil VARCHAR(10) NOT NULL, 
+	CodMat VARCHAR(10) NOT NULL, 
+	Coef INT NOT NULL, 
+	FOREIGN KEY (CodFil) REFERENCES FILIERE(CodFil), 
+	FOREIGN KEY (CodMat) REFERENCES MATIERE(CodMat)
+);
+
+7- Ajouter des données dans la table FILIERE
+INSERT INTO FILIERE (CodFil, LibFil) VALUES 
+('BF', 'Banque Finance'), 
+('CGAF', 'Contrôle de Gestion Audit et Finance'), 
+('GRH', 'Gestion des Ressources Humaines'), 
+('IG', 'Informatique de Gestion'); 
+
+8- Ajouter des données dans la table MATIERE
+INSERT INTO MATIERE (CodMat, LibMat) VALUES 
+('TEEO', 'Technique d’Expression Ecrite et Orale'), 
+('SIG', 'Système d’Information de Gestion'), 
+('ANG', 'Anglais'), 
+('AL', 'Algorithme'), 
+('ME', 'Merise'), 
+('CA', 'Comptabilité Analytique'), 
+('EC', 'Economie');
+
+9- Ajouter des données dans la table SPORT
+INSERT INTO SPORT (CodSp, LibSp) VALUES 
+('F1', 'Football'), 
+('F2', 'Handball'), 
+('F3', 'Basketball'), 
+('F4', 'Tennis'), 
+('F5', 'Gymnastique'), 
+('F6', 'Volleyball'); 
+
+10- Ajouter des données dans la table ELEVE
+INSERT INTO ELEVE (Nmat, NomEle, PreEle, Sexe, Age, DatIns, CodFil, CodSp) VALUES 
+('E001', 'AKISSI', 'Delta', 'F', 23, '2009-09-20', 'IG', 'F3'),
+('E002', 'KOUAME', 'Henri', 'M', 26, '2009-09-16', 'CGAF', 'F3'),
+('E003', 'ADEBAYO', 'Salami', 'M', 22, '2009-09-22', 'GRH', 'F2'),
+('E004', 'BELLO', 'Missilath', 'F', 25, '2009-10-01', 'IG', 'F1'),
+('E005', 'DINDANE', 'Arounan', 'M', 30, '2009-10-04', 'CGAF', 'F1'),
+('E006', 'MOULERO', 'Kafayath', 'F', 20, '2009-10-09', 'IG', 'F2'),
+('E007', 'KOFFI', 'Vigor', 'M', 21, '2009-10-12', 'GRH', 'F4'),
+('E008', 'BIO', 'Gilbert', 'M', 23, '2009-09-20', 'IG', 'F3'),
+('E009', 'TESSI', 'Izack', 'M', 26, '2009-10-25', 'CGAF', 'F2'),
+('E010', 'BELLO', 'Azizath', 'F', 28, '2009-10-30', 'GRH', 'F2'),
+('E011', 'KOUAME', 'Henri', 'M', 30, '2009-08-30', 'GRH', 'F3'),
+('E012', 'AKIBOU', 'Bastou', 'M', 25, '2009-10-30', 'IG', 'F1'),
+('E013', 'KOFFI', 'Toulassi', 'M', 30, '2009-09-20', 'CGAF', 'F2');
+
+
+11- Ajouter des données dans la table DISPENSER
+INSERT INTO DISPENSER (CodMat, CodFil, Coef) VALUES 
+('TEEO', 'GRH', 2), 
+('TEEO', 'IG', 2), 
+('SIG', 'CGAF', 3), 
+('AL', 'IG', 5), 
+('SIG', 'BF', 2), 
+('ME', 'IG', 5), 
+('EC', 'GRH', 2); 
