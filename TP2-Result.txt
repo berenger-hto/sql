@@ -67,24 +67,26 @@ INSERT INTO SPORT (CodSp, LibSp) VALUES
 ('F5', 'Gymnastique'), 
 ('F6', 'Volleyball'); 
 
-10- Ajouter des données dans la table ELEVE
+10- Supprimer le NOT NULL du champ CodSp de la table ELEVE pour qu'il accepte des elèves dispenser
+ALTER TABLE ELEVE ALTER COLUMN CodSp DROP NOT NULL;
+
+11- Ajouter des données dans la table ELEVE
 INSERT INTO ELEVE (Nmat, NomEle, PreEle, Sexe, Age, DatIns, CodFil, CodSp) VALUES 
 ('E001', 'AKISSI', 'Delta', 'F', 23, '2009-09-20', 'IG', 'F3'),
 ('E002', 'KOUAME', 'Henri', 'M', 26, '2009-09-16', 'CGAF', 'F3'),
 ('E003', 'ADEBAYO', 'Salami', 'M', 22, '2009-09-22', 'GRH', 'F2'),
-('E004', 'BELLO', 'Missilath', 'F', 25, '2009-10-01', 'IG', 'F1'),
+('E004', 'BELLO', 'Missilath', 'F', 25, '2009-10-01', 'IG', NULL),
 ('E005', 'DINDANE', 'Arounan', 'M', 30, '2009-10-04', 'CGAF', 'F1'),
 ('E006', 'MOULERO', 'Kafayath', 'F', 20, '2009-10-09', 'IG', 'F2'),
-('E007', 'KOFFI', 'Vigor', 'M', 21, '2009-10-12', 'GRH', 'F4'),
+('E007', 'KOFFI', 'Vigor', 'M', 21, '2009-10-12', 'GRH', NULL),
 ('E008', 'BIO', 'Gilbert', 'M', 23, '2009-09-20', 'IG', 'F3'),
 ('E009', 'TESSI', 'Izack', 'M', 26, '2009-10-25', 'CGAF', 'F2'),
 ('E010', 'BELLO', 'Azizath', 'F', 28, '2009-10-30', 'GRH', 'F2'),
-('E011', 'KOUAME', 'Henri', 'M', 30, '2009-08-30', 'GRH', 'F3'),
+('E011', 'KOUAME', 'Henri', 'M', 30, '2009-08-30', 'GRH', NULL),
 ('E012', 'AKIBOU', 'Bastou', 'M', 25, '2009-10-30', 'IG', 'F1'),
 ('E013', 'KOFFI', 'Toulassi', 'M', 30, '2009-09-20', 'CGAF', 'F2');
 
-
-11- Ajouter des données dans la table DISPENSER
+12- Ajouter des données dans la table DISPENSER
 INSERT INTO DISPENSER (CodMat, CodFil, Coef) VALUES 
 ('TEEO', 'GRH', 2), 
 ('TEEO', 'IG', 2), 
@@ -93,3 +95,85 @@ INSERT INTO DISPENSER (CodMat, CodFil, Coef) VALUES
 ('SIG', 'BF', 2), 
 ('ME', 'IG', 5), 
 ('EC', 'GRH', 2); 
+
+13- Exécution des reqûetes et résultats
+
+R1: Listes des noms, prénoms et sexe des élèves 
+- SELECT NomEle, PreEle, Sexe FROM ELEVE;
+
+R2: Listes des élèves avec indications de numéro matricule, nom, prénom et age.
+- SELECT Nmat, NomEle, PreEle, Age FROM ELEVE; 
+
+R3: Listes des matières (Nom matière)
+- SELECT LibMat FROM MATIERE;
+
+R4: Listes des filières disponibles dans cet établissement.
+- SELECT * FROM FILIERE;
+
+R5: Listes des élèves garçons
+- SELECT * FROM ELEVE WHERE Sexe = 'M'; 
+
+R6: Nom et prénom des élèves de moins de 25 ans d’âge.
+- SELECT NomEle, PreEle FROM ELEVE WHERE Age < 25;
+
+R7: Nom, prénom et sexe des élèves inscrits le 20/09/2009.
+- SELECT NomEle, PreEle, Sexe FROM ELEVE WHERE Datins = '2009-09-20'; 
+
+R8: Liste des noms des matières commençant par A. 
+- SELECT LibMat FROM MATIERE WHERE LibMat LIKE 'A%'; 
+
+R9 :Liste des élèves dont le prénom contient la syllabe tou
+- SELECT * FROM ELEVE WHERE PreEle LIKE '%tou%'; 
+
+R10: Liste des élèves inscrits dans le mois d’août 2009 et ceux inscrits dans le mois
+d’octobre 2009 (matricule, nom et prénom des élèves)
+- SELECT * FROM ELEVE WHERE Datins BETWEEN '2009-08-01' AND '2009-08-31' OR Datins BETWEEN '2009-10-01' AND '2009-10-31'; 
+
+R11: Liste des filles inscrites au cours du mois d’octobre 2009
+- SELECT * FROM ELEVE WHERE Sexe = 'F' AND Datins BETWEEN '2009-10-01' AND '2009-10-31';
+
+R12: Liste des élèves inscrites en IG (matricule, nom, prénom des élèves)
+- SELECT Nmat, NomEle, PreEle FROM ELEVE WHERE CodFil = 'IG'; 
+
+R13: Liste des élèves inscrits dans le mois de septembre 2009 (matricule, nom, prénom des
+élèves et la désignation de leur filière).
+- SELECT E.Nmat, E.NomEle, E.PreEle, F.LibFil FROM ELEVE E INNER JOIN FILIERE F ON E.CodFil = F.CodFil WHERE Datins BETWEEN '2009-09-01' AND '2009-09-30'; 
+
+R14 : Liste des élèves pratiquant le handball ou le basketball avec indication de Nom,
+Prénom, code et nom de sport pratiqué.
+- SELECT E.NomEle, E.PreEle, S.CodSp, S.LibSp FROM ELEVE E INNER JOIN SPORT S ON E.CodSp = S.CodSp WHERE LibSp IN ('Handball', 'Basketball'); 
+
+R15 : Liste des matières enseignées dans la filière IG (Code, libellé et coefficient des
+matières).
+- SELECT M.CodMat, M.LibMat, D.Coef FROM MATIERE M INNER JOIN DISPENSER D ON D.CodMat = M.CodMat WHERE D.CodFil = 'IG'; 
+
+R16 : Liste des élèves dispenses du sport
+- SELECT * FROM ELEVE WHERE CodSp IS NULL;
+
+R17 : Effectif du complexe
+- SELECT COUNT(*) AS Effectif FROM ELEVE;
+
+R18 : Effectif de la filière ‘’Gestion des Ressources Humaines’’
+- SELECT COUNT(*) AS Effectif FROM ELEVE WHERE CodFil = 'GRH'; 
+
+R19 : Effectif de chaque filière
+- SELECT COUNT(*) AS Effectif, CodFil FROM ELEVE GROUP BY CodFil;
+
+R20: Liste des filières du plus grand au plus petit effectif
+- SELECT COUNT(*) AS Effectif, CodFil FROM ELEVE GROUP BY CodFil ORDER BY Effectif DESC;
+
+R21: Pour chaque libellé de filière, donnez le total des coefficients
+- SELECT F.LibFil, SUM(D.Coef) AS TOTAL_COEF FROM FILIERE F INNER JOIN DISPENSER D ON D.CodFil = F.CodFil GROUP BY F.CodFil; 
+
+R22: Afficher le code de la filière ayant le total des coefficients le plus élevé.
+- SELECT F.CodFil, SUM(D.Coef) As TOTAL_COEF FROM FILIERE F INNER JOIN DISPENSER D ON F.CodFil = D.CodFil GROUP BY F.CodFil ORDER BY TOTAL_COEF DESC LIMIT 1;
+
+R23: Liste des filières ayant le total des coefficients inférieur à cinq
+
+- SELECT F.CodFil, F.LibFil, SUM(D.Coef) AS TOTAL_COEF FROM FILIERE F INNER JOIN DISPENSER D ON F.CodFil = D.CodFil GROUP BY F.CodFil, F.LibFil HAVING SUM(D.Coef) < 5;
+
+R24 : Afficher le libellé de la matière ayant le plus petit coefficient en ‘’IG’’ et de même le
+coefficient.
+
+SELECT M.LibMat, D.Coef FROM MATIERE M INNER JOIN DISPENSER D ON M.CodMat = D.CodMat WHERE D.CodFil = 'IG' ORDER BY D.Coef ASC LIMIT 1;
+

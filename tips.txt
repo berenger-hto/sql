@@ -1,0 +1,2 @@
+Pour forcer Postgres à afficher NULL en console, appliquer la commande : 
+\pset null 'NULL'
