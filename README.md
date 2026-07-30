@@ -1,2 +1,2 @@
-# Ce repo contient tout un lot d'exo sur le SQL
+## Lot d'exercice sur du SQL
 
